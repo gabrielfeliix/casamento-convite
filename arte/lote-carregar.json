@@ -1,0 +1,26 @@
+{
+ "paleta": "Keep every colour of IMAGE 1. No text, no letters, no numbers, no watermark.",
+ "estilos": {},
+ "pecas": [
+  {
+   "nome": "carregar-a",
+   "tamanho": "LANDSCAPE 1536 wide by 1024 high, 3:2, never portrait",
+   "transparente": true,
+   "refs": [
+    "bruto/magro/carregar.png",
+    "refs/noivos-forte.jpg"
+   ],
+   "prompt": "Two images are attached. IMAGE 1 is a finished sprite sheet for a frame by frame cartoon animation. IMAGE 2 is the approved character model sheet with the man's correct body. Redraw IMAGE 1 with ONE single change: in every cell the MAN gets the sturdier athletic body of IMAGE 2: broader shoulders, fuller chest, thicker neck, thicker upper arms and forearms, a solid straight torso, slightly thicker legs. Strong but natural and friendly, not a bodybuilder, no exaggerated muscles, no belly, no narrow waist, always a masculine firm posture. His height, head size, face, hair fade, beard, expressions, clothes, watch and the pose of every cell stay exactly the same. The WOMAN stays exactly as she is in IMAGE 1: same size, same slim body, face, hair, glasses, clothes and pose. Every prop stays the same. Keep the exact same grid of 3 columns by 2 rows, the same number of cells, the same drawing in each cell at the same position and the same scale, the same baseline, and wide empty margins so that nothing touches a neighbouring cell. Same thin burgundy contour, flat gouache colours, dry brush grain and tiny dashed stitches. No grid lines, no ground, no cast shadow, nothing cropped.  The background between and around the six drawings is fully transparent alpha zero, exactly like IMAGE 1, no white, no ivory, no halo. The veil is painted as solid pale ivory lace."
+  },
+  {
+   "nome": "carregar-b",
+   "tamanho": "LANDSCAPE 1536 wide by 1024 high, 3:2, never portrait",
+   "transparente": true,
+   "refs": [
+    "bruto/magro/carregar.png",
+    "refs/noivos-forte.jpg"
+   ],
+   "prompt": "Two images are attached. IMAGE 1 is a finished sprite sheet for a frame by frame cartoon animation. IMAGE 2 is the approved character model sheet with the man's correct body. Redraw IMAGE 1 with ONE single change: in every cell the MAN gets the sturdier athletic body of IMAGE 2: broader shoulders, fuller chest, thicker neck, thicker upper arms and forearms, a solid straight torso, slightly thicker legs. Strong but natural and friendly, not a bodybuilder, no exaggerated muscles, no belly, no narrow waist, always a masculine firm posture. His height, head size, face, hair fade, beard, expressions, clothes, watch and the pose of every cell stay exactly the same. The WOMAN stays exactly as she is in IMAGE 1: same size, same slim body, face, hair, glasses, clothes and pose. Every prop stays the same. Keep the exact same grid of 3 columns by 2 rows, the same number of cells, the same drawing in each cell at the same position and the same scale, the same baseline, and wide empty margins so that nothing touches a neighbouring cell. Same thin burgundy contour, flat gouache colours, dry brush grain and tiny dashed stitches. No grid lines, no ground, no cast shadow, nothing cropped.  The background between and around the six drawings is fully transparent alpha zero, exactly like IMAGE 1, no white, no ivory, no halo. The veil is painted as solid pale ivory lace."
+  }
+ ]
+}

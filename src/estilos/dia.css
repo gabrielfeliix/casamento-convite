@@ -1,0 +1,25 @@
+/* O dia: da cerimônia à festa pela mesma passadeira, com ela puxando ele. */
+.dia { padding: clamp(92px, 16vw, 150px) 0 clamp(80px, 14vw, 130px); display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; background: linear-gradient(rgb(243 226 209 / .35), rgb(243 226 209 / .35)), var(--tinta) center top / 1040px; }
+.dia h2 { padding: 0 22px; }
+.momentos { position: relative; z-index: 2; width: min(100% - 32px, 1080px); margin-top: clamp(30px, 8vw, 56px); display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.momento { display: grid; justify-items: center; align-content: start; gap: 2px; font-size: clamp(1.0625rem, 4.6vw, 1.25rem); line-height: 1.35; font-weight: 600; }
+.momento strong { font: italic 700 clamp(2.125rem, 9.4vw, 3.75rem)/1 var(--serifa); color: var(--vinho); white-space: nowrap; }
+.momento span { max-width: 9.5em; text-wrap: balance; }
+.momento-2 { transition-delay: .3s; }
+
+.passeio { --alto: clamp(330px, 50svh, 560px); position: relative; width: 100%; height: var(--alto); margin-top: clamp(6px, 4.5vw, 70px); overflow-x: clip; }
+@supports not (overflow-x: clip) { .passeio { overflow: hidden; } }
+.passeio > span { position: absolute; }
+.passeio-mar { left: 50%; bottom: calc(var(--alto) * .47); width: max(100%, 1080px); aspect-ratio: 1536 / 334; translate: -50% 0; background: url("/arte/livro/mar.webp") 50% 100% / 100% auto no-repeat; filter: drop-shadow(0 -2px 3px rgb(var(--sombra) / .28)); }
+.passeio-areia { left: 0; right: 0; bottom: 0; height: 49%; background: linear-gradient(180deg, rgb(94 44 30 / .42), rgb(94 44 30 / .10) 22%, transparent 48%, rgb(94 44 30 / .12)), url("/arte/areia.webp") 50% 0 / 900px; box-shadow: 0 -2px 0 rgb(255 246 232 / .9), 0 -5px 9px rgb(var(--sombra) / .35), 0 3px 0 rgb(255 248 236 / .95), 0 9px 12px -2px rgb(var(--sombra) / .45); }
+.passeio-pano { left: -6px; right: -6px; bottom: 8%; height: 21.5%; background: linear-gradient(180deg, rgb(72 30 22 / .20), transparent 40%), url("/arte/passadeira.webp") 40px 0 / auto 100%; background-size: auto, clamp(330px, 46vw, 620px) 100%; box-shadow: 0 3px 5px rgb(var(--sombra) / .45), 0 -1px 2px rgb(var(--sombra) / .3); }
+.passeio-cadeiras { left: max(-74px, calc(50% - 540px)); bottom: 27.5%; width: clamp(218px, 30vw, 400px); aspect-ratio: 768 / 435; max-width: none; background: url("/arte/livro/corredor-m.webp") 0 0 / 200% 100% no-repeat; filter: drop-shadow(0 5px 5px rgb(var(--sombra) / .5)); }
+@media (min-width: 700px) { .passeio-cadeiras { background-image: url("/arte/livro/corredor.webp"); } }
+.passeio-casa { right: max(-34px, calc(50% - 510px)); bottom: 29%; width: clamp(214px, 29vw, 400px); aspect-ratio: 1520 / 1005; background: url("/arte/livro/restaurante-m.webp") center / 100% 100% no-repeat; filter: drop-shadow(0 6px 6px rgb(var(--sombra) / .5)); }
+.andar { position: absolute; left: 0; bottom: 14.5%; will-change: transform; }
+.passeio .gente { width: min(80vw, 39svh, 430px); }
+.recadinho { margin-top: clamp(30px, 7vw, 48px); padding: 0 24px; font: italic 700 clamp(1.4375rem, 6.2vw, 1.875rem)/1.28 var(--serifa); color: var(--vinho); max-width: 17em; text-wrap: balance; }
+.agenda { margin-top: 26px; padding: 0 20px; }
+.agenda p { font-weight: 600; }
+.agenda-botoes { margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.agenda-botoes .botao { min-width: 8.5em; padding-inline: 22px; }

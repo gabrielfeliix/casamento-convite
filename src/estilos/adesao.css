@@ -1,0 +1,30 @@
+/* O cardápio: capa de linho vinho e letras douradas, aberto em cima da mesa de linho. */
+.adesao { padding: clamp(92px, 16vw, 150px) 0 clamp(70px, 12vw, 120px); display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: clamp(38px, 9vw, 60px); background: linear-gradient(rgb(233 219 200 / .25), rgb(206 183 156 / .35)), var(--linho) center top / 340px; }
+.cardapio { position: relative; width: min(100% - 44px, 430px); perspective: 1500px; rotate: -1.2deg; }
+.cardapio-dentro { position: relative; padding: clamp(40px, 11vw, 54px) clamp(26px, 8vw, 44px) clamp(38px, 10vw, 50px); min-height: 520px; display: grid; align-content: center; text-align: center; border-radius: 4px 9px 9px 4px; color: #f3e2c4; background: linear-gradient(90deg, rgb(30 5 6 / .6), transparent 9%), linear-gradient(200deg, rgb(150 66 58 / .28), rgb(60 14 15 / .35)), var(--linho-vinho) center / 380px; box-shadow: 0 1px 0 rgb(255 226 196 / .25) inset, 0 26px 40px -16px rgb(var(--sombra) / .75), 0 4px 8px rgb(var(--sombra) / .45); }
+.cardapio-dentro::before { content: ""; position: absolute; inset: 13px; border: 1.5px solid #cda258; border-radius: 3px 5px 5px 3px; opacity: .75; box-shadow: inset 0 0 0 3px rgb(76 20 20 / .9), inset 0 0 0 4px rgb(205 162 88 / .55); pointer-events: none; }
+.cardapio h2 { font-size: clamp(2.875rem, 12.6vw, 3.625rem); color: #edc983; text-shadow: 0 1px 1px rgb(30 4 4 / .7); }
+.cardapio-chamada { margin-top: 20px; font: italic 700 clamp(1.375rem, 5.8vw, 1.5625rem)/1.25 var(--serifa); color: #f7ead2; text-wrap: balance; }
+.cardapio-linha { margin-top: 24px; display: flex; align-items: baseline; gap: 7px; font-weight: 600; white-space: nowrap; }
+.cardapio-linha i { flex: 1; min-width: 14px; height: 4px; background: radial-gradient(circle at 2px 2px, #d3aa62 1.4px, transparent 1.7px) 0 0 / 8px 4px repeat-x; }
+.cardapio-linha strong { font: 700 clamp(1.625rem, 7vw, 1.875rem)/1 var(--serifa); font-style: italic; color: #f4d694; }
+.cardapio-repasse { margin-top: 24px; text-wrap: pretty; }
+.cardapio-miudo { margin-top: 16px; padding-top: 16px; font-size: 1rem; line-height: 1.5; color: #e6cda9; text-wrap: pretty; background: linear-gradient(90deg, transparent, #cda258 30% 70%, transparent) 50% 0 / 60% 1.5px no-repeat; }
+/* a capa gira pela lombada e descansa aberta para a esquerda */
+.cardapio-capa { position: absolute; inset: 0; transform-origin: 0 50%; pointer-events: none; }
+.cardapio-capa > span { position: absolute; inset: 0; border-radius: 4px 9px 9px 4px; }
+.cardapio-frente { display: grid; place-content: center; justify-items: center; gap: 20px; background: linear-gradient(90deg, rgb(30 5 6 / .5), transparent 7%), linear-gradient(160deg, rgb(170 80 68 / .3), rgb(60 14 15 / .3)), var(--linho-vinho) center / 380px; box-shadow: 0 1px 0 rgb(255 226 196 / .3) inset; }
+.cardapio-frente::before { content: ""; position: absolute; inset: 13px; border: 1.5px solid #cda258; border-radius: 3px 5px 5px 3px; opacity: .8; }
+.cardapio-frente .mono-ouro { width: 150px; aspect-ratio: 1; }
+.cardapio-frente b { font: 400 3rem/1 var(--letra); color: #edc983; }
+.cardapio-verso { transform: rotateY(180deg); background: linear-gradient(270deg, rgb(94 44 30 / .4), transparent 12%), linear-gradient(#f9efe2, #ecdcc7); }
+.js .cardapio-capa { transform: rotateY(0deg); transition: transform 1.9s cubic-bezier(.45, .02, .2, 1); }
+.js .visto .cardapio-capa { transform: rotateY(-152deg); }
+/* a face troca no instante em que a capa está de perfil. Sem backface-visibility: no iPhone ela some com a capa inteira */
+.cardapio-verso, .visto .cardapio-frente { visibility: hidden; }
+.visto .cardapio-verso { visibility: visible; }
+.js .cardapio-capa > span { transition: visibility 0s .76s; }
+html:not(.js) .cardapio-capa { display: none; }
+.mesa-deles { position: relative; width: min(100% - 28px, 45svh, 470px); min-width: 300px; }
+.mesa-deles .pe { left: 0; right: 0; bottom: -3%; height: 11%; }
+@media (min-width: 900px) { .adesao { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); align-items: center; padding-inline: max(60px, calc(50% - 560px)); gap: 84px; } .cardapio { width: 100%; max-width: 430px; justify-self: end; } .mesa-deles { width: min(100%, 520px); } .js .visto .cardapio-capa { transform: rotateY(-163deg); } }

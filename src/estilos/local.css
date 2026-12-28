@@ -1,0 +1,14 @@
+/* O lugar: um cartão aberto na dobra, com o restaurante que se levanta da página. */
+.local { padding: clamp(84px, 15vw, 140px) 0 clamp(80px, 14vw, 130px); display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: clamp(34px, 8vw, 60px); background: linear-gradient(rgb(255 252 247 / .35), rgb(255 252 247 / .35)), var(--tinta) center top / 1040px; }
+/* medido em larguras do cartão: a dobra a 0,70 do alto, a beirada da frente a 0,91 */
+.cartao { --l: min(96vw, 62svh, 640px); position: relative; width: var(--l); height: calc(var(--l) * .94); }
+.cartao > * { position: absolute; }
+.cartao-fundo { left: 7.5%; right: 7.5%; top: 0; height: calc(var(--l) * .702); border: 6px solid #fdf8f0; border-bottom: 0; border-radius: 8px 8px 0 0; background: url("/arte/livro/mar.webp") 78% 100% / auto 48% no-repeat, url("/arte/livro/ceularga-m.webp") 50% 40% / cover; box-shadow: 0 0 30px -6px rgb(var(--sombra) / .5), 0 0 0 1px rgb(var(--sombra) / .14); transform-origin: 50% 100%; }
+.cartao-chao { left: 7.5%; right: 7.5%; top: calc(var(--l) * .70); height: calc(var(--l) * .38); transform: perspective(calc(var(--l) * 4)) rotateX(60deg); transform-origin: 50% 0; border: solid #fdf8f0; border-width: 0 6px 9px; border-radius: 0 0 8px 8px; background: linear-gradient(180deg, rgb(94 44 30 / .5), transparent 46%), url("/arte/areia.webp") 50% 0 / 620px; box-shadow: 0 46px 46px -8px rgb(var(--sombra) / .55), 0 9px 8px rgb(var(--sombra) / .4); }
+.cartao-sombra { left: 2%; right: 2%; top: calc(var(--l) * .76); height: calc(var(--l) * .125); background: radial-gradient(closest-side, rgb(58 22 14 / .78), rgb(58 22 14 / .36) 62%, transparent); transform-origin: 50% 20%; }
+.cartao-casa { left: 3%; bottom: calc(var(--l) * .105); width: 94%; height: auto; transform-origin: 50% 100%; }
+.local-texto { width: min(100% - 40px, 560px); text-align: center; }
+.local-texto address { margin-top: 16px; font-style: normal; text-wrap: balance; }
+.local-botoes { margin-top: 26px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+@media (max-width: 420px) { .local-botoes .botao { width: min(100%, 290px); } }
+@media (min-width: 900px) { .local { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); align-items: center; padding-inline: max(40px, calc(50% - 600px)); gap: 56px; } .local-texto { width: 100%; text-align: left; } .local-botoes { justify-content: flex-start; } .local-texto h2 { font-size: clamp(3.75rem, 5.4vw, 4.75rem); } }

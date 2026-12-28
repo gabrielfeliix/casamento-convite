@@ -1,0 +1,33 @@
+/* A primeira tela: o livro sobre o linho. Tudo que é livro está desenhado na tela; aqui ficam só o toque e o aviso de rolar. */
+.abertura { position: relative; height: 100svh; min-height: 480px; overflow: hidden; background: #cbb9a2 var(--linho) center / 420px; color: var(--vinho); }
+/* mede a janela inteira: a barra de rolagem que aparece no computador não mexe na cena */
+.abertura-tela, .abertura-foto { position: absolute; left: 0; top: 0; width: 100vw; max-width: none; height: 100%; }
+.abertura-tela { opacity: 0; transition: opacity .9s; }
+.abertura-tela.acesa { opacity: 1; }
+.abertura-foto { object-fit: cover; object-position: 50% 55%; }
+.abertura-foto:not([src]) { display: none; }
+.sem-script { position: absolute; inset: auto 0 0; padding: 22px 24px max(22px, env(safe-area-inset-bottom)); background: rgb(251 245 238 / .94); text-align: center; }
+.abrir { position: absolute; z-index: 3; left: 0; top: 0; width: 100vw; height: 100%; background: none; border: 0; touch-action: manipulation; }
+.abrir:focus-visible { outline: 3px dashed var(--vinho); outline-offset: -14px; }
+.abrir-dica { position: absolute; left: 0; right: 0; bottom: max(5.2svh, calc(env(safe-area-inset-bottom) + 14px)); font: italic 700 clamp(1.3125rem, 5.6vw, 1.625rem)/1.2 var(--serifa); color: var(--vinho); opacity: 0; transition: opacity .8s; text-shadow: 0 1px 0 rgb(255 250 240 / .7); }
+.pronta .abrir-dica { opacity: 1; animation: respira 2.8s ease-in-out .9s infinite; }
+/* tocou antes de o livro chegar: a dica responde na hora */
+.pediu:not(.pronta) .abrir-dica { opacity: .6; }
+.abrindo .abrir-dica { opacity: 0; animation: none; transition-duration: .3s; }
+@keyframes respira { 50% { opacity: .5; } }
+
+.role { position: absolute; z-index: 4; left: 0; width: 100vw; bottom: max(14px, env(safe-area-inset-bottom)); display: grid; justify-items: center; gap: 3px; font: italic 700 1.1875rem/1.15 var(--serifa); color: #531c1d; text-shadow: 0 0 8px #f6ecdf, 0 0 3px #f6ecdf; opacity: 0; visibility: hidden; transition: opacity .4s, visibility 0s .4s; pointer-events: none; }
+.role > span:first-child { position: relative; }
+.role > span:first-child::before { content: ""; position: absolute; z-index: -1; inset: -11px -34px -30px; background: radial-gradient(closest-side, rgb(246 236 223 / .92), rgb(246 236 223 / .66) 52%, rgb(246 236 223 / 0)); }
+.revelada.chama .role { opacity: 1; visibility: visible; transition: opacity 1.3s ease .5s; }
+.rolou .revelada.chama .role { opacity: 0; visibility: hidden; transition: opacity .4s, visibility 0s .4s; }
+.role-fio { --desce: 14px; position: relative; width: 16px; height: 26px; }
+.role-fio svg { display: block; width: 100%; height: 100%; overflow: hidden; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 3.8 3.4; }
+.role-fio i { position: absolute; left: 4px; top: 0; width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #fffdf8 0 16%, #efe0cd 46%, #b08f78 88%); box-shadow: 0 1.5px 3px rgb(var(--sombra) / .55); animation: desce-perola 2.6s cubic-bezier(.45, .05, .45, 1) infinite; }
+@keyframes desce-perola { 0% { transform: translateY(-3px); opacity: 0; } 20% { opacity: 1; } 68% { opacity: 1; } 88%, 100% { transform: translateY(var(--desce)); opacity: 0; } }
+@media (max-height: 700px) { .role { gap: 0; bottom: 9px; font-size: 1.0625rem; } .role-fio { --desce: 9px; height: 20px; } }
+
+/* só aparece se o código da página não chegar em doze segundos */
+.demorou { position: fixed; inset: auto 0 12%; z-index: 40; text-align: center; opacity: 0; pointer-events: none; }
+.carregando:not(.js) .demorou { animation: demorou .01s 12s forwards; }
+@keyframes demorou { to { opacity: 1; pointer-events: auto; } }

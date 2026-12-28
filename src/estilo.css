@@ -1,0 +1,12 @@
+/* O convite. Cores, letras, botões e janelas vêm do núcleo; cada parte da página tem o seu arquivo. */
+@import "../nucleo/cliente/base.css";
+@import "./estilos/pagina.css";
+@import "./estilos/abertura.css";
+@import "./estilos/convite.css";
+@import "./estilos/dia.css";
+@import "./estilos/sim.css";
+@import "./estilos/local.css";
+@import "./estilos/adesao.css";
+@import "./estilos/presenca.css";
+@import "./estilos/fim.css";
+@import "./estilos/confirmacao.css";

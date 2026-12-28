@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR" class="carregando">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Gabriel e Dayseanne | Convite de casamento</title>
+  <meta name="description" content="09 de outubro de 2027, às 15h20, no Restaurante Tábua de Carne, em Natal. Abra o convite e guarde o seu lugar.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#5C2020">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Gabriel e Dayseanne | Convite de casamento">
+  <meta property="og:description" content="09 de outubro de 2027, às 15h20, em Natal">
+  <meta property="og:image" content="%VITE_URL_SITE%/arte/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="/icone.png" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <!-- o livro fechado vem primeiro: a capa, o fio do monograma, o linho da mesa e a letra -->
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource/great-vibes/files/great-vibes-latin-400-normal.woff2">
+  <link rel="preload" as="image" href="/arte/livro/capa-m.webp" media="(max-width: 549px) and (orientation: portrait)">
+  <link rel="preload" as="image" href="/arte/linho.webp">
+  <script type="module" src="/src/principal.ts"></script>
+</head>
+<body>
+  <a class="pular" href="#convite">Ir direto para o convite</a>
+  <p class="demorou">O convite não terminou de abrir<br><a href="">Tentar de novo</a></p>
+
+  <header class="abertura" id="abertura" aria-labelledby="nomes">
+    <img class="abertura-foto" alt="">
+    <canvas class="abertura-tela" aria-hidden="true"></canvas>
+    <h1 class="so-leitor" id="nomes">Convite de casamento de Gabriel e Dayseanne, 09 de outubro de 2027</h1>
+    <noscript>
+      <img class="abertura-foto" src="/arte/abertura-retrato.webp" alt="Gabriel e Dayseanne no altar florido, à beira do mar">
+      <p class="sem-script">Gabriel e Dayseanne se casam em <strong>09 de outubro de 2027, às 15h20</strong>, no Restaurante Tábua de Carne, Via Costeira Senador Dinarte Medeiros Mariz, 229, Parque das Dunas, Natal, RN. Para confirmar a sua presença, ative o JavaScript do navegador.</p>
+    </noscript>
+    <button class="abrir" type="button"><span class="so-leitor" id="abrir-nome">Abrir o convite</span><span class="abrir-dica" aria-hidden="true">Toque para abrir</span></button>
+    <p class="role" aria-hidden="true"><span>Role para baixo</span><span class="role-fio"><svg viewBox="0 0 16 34" preserveAspectRatio="xMidYMax slice"><path d="M8 1v29"/><path d="M2.5 25.5 8 32l5.5-6.5"/></svg><i></i></span></p>
+  </header>
+
+  <main>
+    <section class="pagina convite" id="convite" aria-label="O convite">
+      <div class="convite-papel">
+        <span class="ramo" aria-hidden="true"></span>
+        <blockquote class="linha-convite versiculo"><p>“Acima de tudo, porém, <span class="junto">revistam-se</span> do amor, que é o elo perfeito”</p><cite>Colossenses 3:14</cite></blockquote>
+        <p class="linha-convite bencao">Com a bênção de Deus e de seus pais</p>
+        <div class="linha-convite pais">
+          <p>Roberval Felix<br>da Silva<span>&amp;</span>Mônica Valéria<br>do N. Felix</p>
+          <p>Petrônio Fernandes<br>da Silva<span>&amp;</span>Diana Ramos<br>de Araújo</p>
+        </div>
+        <h2 class="linha-convite convite-nomes"><span>Gabriel</span> <span class="e">e</span> <span>Dayseanne</span></h2>
+        <p class="linha-convite convidam">convidam para a cerimônia de seu casamento</p>
+        <p class="linha-convite quando"><time datetime="2027-10-09T15:20:00-03:00">09 de outubro de 2027, <br>às 15h20</time></p>
+        <p class="linha-convite onde"><strong>Restaurante Tábua de Carne</strong><br>Via Costeira Senador Dinarte Medeiros Mariz, 229<br>Parque das Dunas, Natal, RN</p>
+        <p class="linha-convite depois">Após a cerimônia, receberemos os convidados no mesmo local</p>
+      </div>
+      <div class="canteiro" aria-hidden="true"><span class="canto canto-e"></span><span class="canto canto-d"></span></div>
+    </section>
+
+    <section class="pagina dia" id="dia" aria-labelledby="titulo-dia">
+      <h2 class="surge" id="titulo-dia">Como vai ser o dia</h2>
+      <div class="momentos">
+        <p class="momento surge"><strong>15h20</strong><span>a cerimônia</span></p>
+        <p class="momento momento-2 surge"><strong>Em seguida</strong><span>a festa, no mesmo lugar</span></p>
+      </div>
+      <div class="passeio" aria-hidden="true">
+        <span class="passeio-mar"></span>
+        <span class="passeio-areia"></span>
+        <span class="passeio-casa"></span>
+        <span class="passeio-cadeiras"></span>
+        <span class="passeio-pano"></span>
+        <div class="andar"><span class="pe"></span><div class="gente" data-cena="puxar"></div></div>
+      </div>
+      <p class="recadinho surge">Chegue um pouquinho antes, a gente vai estar ansioso</p>
+      <div class="agenda surge">
+        <p>Colocar na agenda</p>
+        <div class="agenda-botoes"><a class="botao botao-claro" id="agenda-google" target="_blank" rel="noopener">Google</a><button class="botao botao-claro" id="agenda-arquivo" type="button">Outras agendas</button></div>
+      </div>
+    </section>
+
+    <section class="pagina sim" id="sim" aria-label="O sim, página por página">
+      <div class="palco">
+        <div class="palco-livro" role="img" aria-label="Gabriel e Dayseanne no altar: as mãos dadas, as alianças, o beijo e a festa">
+          <span class="palco-capa"></span>
+          <span class="palco-verso"></span>
+          <span class="palco-mar"></span>
+          <span class="palco-chao"></span>
+          <span class="palco-arco"></span>
+          <svg class="palco-coracao" viewBox="0 0 120 112" aria-hidden="true"><defs><linearGradient id="dobra-e" x1="0" x2="1" y2=".25"><stop stop-color="#b8474d"/><stop offset=".8" stop-color="#a5383f"/><stop offset="1" stop-color="#8e2a33"/></linearGradient><linearGradient id="dobra-d" x1="0" x2="1" y2=".3"><stop stop-color="#6f1a24"/><stop offset=".35" stop-color="#86252e"/><stop offset="1" stop-color="#94313a"/></linearGradient></defs><path class="borda" d="M60 108C24 80 4 58 4 34 4 15 18 4 33 4c12 0 21 7 27 17C66 11 75 4 87 4c15 0 29 11 29 30 0 24-20 46-56 74Z"/><path class="lado-e" d="M60 101C28 75 10 55 10 34 10 18 21 10 33 10c13 0 22 10 27 23Z"/><path class="lado-d" d="M60 101c32-26 50-46 50-67 0-16-11-24-23-24-13 0-22 10-27 23Z"/><path class="ponto" d="M60 92C33 69 17 52 17 35c0-11 7-18 16-18 11 0 19 9 24 22M60 92c27-23 43-40 43-57 0-11-7-18-16-18-11 0-19 9-24 22"/></svg>
+          <div class="palco-gente"><span class="pe"></span><div class="gente" data-cena="altar"></div></div>
+          <span class="palco-flores palco-flores-e"></span><span class="palco-flores palco-flores-d"></span>
+        </div>
+      </div>
+      <p class="sim-legenda" aria-hidden="true"><span>As mãos</span><span>As alianças</span><span>O sim</span></p>
+    </section>
+
+    <section class="pagina local" id="local" aria-labelledby="titulo-local">
+      <div class="cartao" aria-hidden="true">
+        <span class="cartao-fundo"></span>
+        <span class="cartao-chao"></span>
+        <span class="cartao-sombra"></span>
+        <img class="cartao-casa" src="/arte/livro/restaurante-m.webp" srcset="/arte/livro/restaurante-m.webp 900w, /arte/livro/restaurante.webp 1520w" sizes="(max-width: 899px) 92vw, 600px" alt="" width="1520" height="1005" loading="lazy">
+      </div>
+      <div class="local-texto">
+        <h2 class="surge" id="titulo-local">Restaurante <span class="junto">Tábua de Carne</span></h2>
+        <address class="surge">Via Costeira Senador Dinarte Medeiros Mariz, 229<br>Parque das Dunas, Natal, RN</address>
+        <p class="local-botoes surge"><a class="botao" id="ir-maps" target="_blank" rel="noopener">Abrir no Google Maps</a><a class="botao botao-claro" id="ir-waze" target="_blank" rel="noopener">Abrir no Waze</a></p>
+      </div>
+    </section>
+
+    <section class="pagina adesao" id="adesao" aria-labelledby="titulo-adesao">
+      <div class="cardapio">
+        <div class="cardapio-dentro">
+          <h2 id="titulo-adesao">Um casamento <span class="junto">por adesão</span></h2>
+          <p class="cardapio-chamada">Cada convidado paga o próprio rodízio</p>
+          <p class="cardapio-linha"><span>Rodízio por pessoa</span><i aria-hidden="true"></i><strong id="valor">R$ 119</strong></p>
+          <p class="cardapio-repasse">Todo o valor é repassado ao Restaurante Tábua de Carne. A gente não fica com nada.</p>
+          <p class="cardapio-miudo"><span id="formas">Você confirma agora e escolhe: paga já ou passa o valor depois.</span> O restaurante pode reajustar o valor até a data.</p>
+        </div>
+        <div class="cardapio-capa" aria-hidden="true"><span class="cardapio-frente"><span class="mono-ouro"></span><b>Cardápio</b></span><span class="cardapio-verso"></span></div>
+      </div>
+      <div class="mesa-deles"><span class="pe"></span><div class="gente" data-cena="brindar" role="img" aria-label="Os dois sentados à mesa, brindando e dividindo a comida"></div></div>
+    </section>
+
+    <section class="pagina presenca" id="presenca" aria-labelledby="titulo-presenca">
+      <h2 class="surge" id="titulo-presenca">O seu lugar está guardado?</h2>
+      <div class="presenca-cena" aria-hidden="true">
+        <div class="presenca-gente"><span class="pe"></span><div class="gente" data-cena="caneta"></div></div>
+        <div class="marcador"><div class="marcador-papel"><span class="marcador-nome"></span><i class="marcador-linha"></i></div></div>
+      </div>
+      <div class="presenca-texto">
+        <p class="surge presenca-porque">Cada lugar é contado e reservado no restaurante com o nome da pessoa. Por isso a gente pede a sua assinatura.</p>
+        <p class="surge"><button class="botao botao-grande" type="button" data-confirmar>Confirmar presença</button></p>
+        <p class="surge presenca-outra" hidden><button class="ligacao" type="button" data-confirmar-outra>Confirmar outra pessoa</button></p>
+      </div>
+    </section>
+
+    <section class="pagina presentes" id="presentes" aria-label="Presentes">
+      <div class="presentes-frase surge">
+        <img src="/arte/laco-vinho.webp" alt="" width="560" height="458" loading="lazy">
+        <p>Quem quiser nos presentear encontra a nossa lista aqui</p>
+        <a class="botao" id="ir-lista" target="_blank" rel="noopener">Ver a lista de presentes</a>
+      </div>
+      <div class="fita" aria-hidden="true"><div class="andar"><span class="pe"></span><div class="gente" data-cena="carregar"></div></div></div>
+    </section>
+  </main>
+
+  <footer class="fim" id="fim">
+    <div class="danca"><span class="pe" aria-hidden="true"></span><div class="gente" data-cena="dancar" role="img" aria-label="Os dois dançando devagar"></div></div>
+    <div class="livro-fecha" aria-hidden="true"><span class="fecha-miolo"></span><span class="fecha-capa"><i class="fecha-frente"><b class="mono-ouro"></b></i><i class="fecha-verso"></i></span></div>
+    <p class="lema">Nosso sim, para sempre</p>
+    <p class="fim-data">09 . 10 . 2027</p>
+  </footer>
+
+  <p class="atalho"><button class="botao" type="button" data-confirmar>Confirmar presença</button></p>
+</body>
+</html>

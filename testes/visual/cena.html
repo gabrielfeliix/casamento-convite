@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><link rel="icon" href="/icone.png"><title>Só o livro</title>
+<style>body{margin:0;background:#999}#bloco{position:relative;height:100vh}canvas{position:absolute;inset:0;width:100%;height:100%}</style>
+<div id="bloco"><canvas></canvas></div>
+<script type="module">
+import '../../src/letras-da-cena.css';
+import { montarLivro } from '../../src/cena/livro.ts';
+const q = new URLSearchParams(location.search);
+const c = await montarLivro(document.querySelector('canvas'), { para: q.get('para') ?? '' });
+if (c) await c.pronta;
+window.cena = c;
+</script></html>

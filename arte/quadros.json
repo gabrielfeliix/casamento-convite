@@ -1,0 +1,9 @@
+{
+ "puxar": { "grade": [2, 3], "prende": [0.0, 0.4], "altura": 460, "maximo": 1.25, "q": 78 },
+ "altar": { "grade": [3, 2], "prende": [0.9, 1.0], "eixo": "meio", "altura": 520, "q": 78 },
+ "dancar": { "grade": [3, 2], "prende": [0.0, 1.0], "altura": 520, "q": 78 },
+ "brindar": { "grade": [2, 2], "prende": [0.85, 1.0], "eixo": "meio", "altura": 560, "q": 78 },
+ "caneta": { "grade": [3, 2], "fino": [0.02, 0.3], "altura": 540, "q": 78 },
+ "carregar": { "grade": [3, 2], "prende": [0.0, 0.5], "altura": 520, "q": 78 },
+ "acenar": { "grade": [3, 2], "fino": [0.02, 0.4], "altura": 520, "q": 78 }
+}
