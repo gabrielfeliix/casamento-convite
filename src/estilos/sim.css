@@ -22,8 +22,16 @@
 /* o coração de papel, dobrado ao meio, salta de trás dos dois no beijo */
 .palco-coracao { left: 50%; bottom: calc(var(--l) * .74); width: 40%; margin-left: -20%; overflow: visible; transform-origin: 50% 100%; transform: translateY(38%) scale(.12, .02); opacity: 0; transition: transform .32s ease-in, opacity .12s .2s; filter: drop-shadow(0 5px 6px rgb(60 14 14 / .55)); }
 .beijo .palco-coracao { transform: none; opacity: 1; transition: transform .85s cubic-bezier(.25, 1.75, .4, 1), opacity .1s; }
-.sim > .petala { opacity: .92; }
+.punhado { position: absolute; width: 0; height: 0; } .punhado .petala { opacity: .95; filter: brightness(1.3) saturate(1.05) drop-shadow(0 3px 2px rgb(20 2 3 / .6)); }
+@media (min-width: 900px) { .punhado { scale: 1.4; } }
+.punhado-e { left: clamp(14px, 6vw, 110px); } .punhado-d { right: clamp(14px, 6vw, 110px); } .punhado-cima { top: clamp(22px, 5vw, 84px); } .punhado-baixo { bottom: clamp(26px, 4.5vw, 70px); }
 .palco-coracao .borda { fill: #fbf3e7; } .palco-coracao .lado-e { fill: url(#dobra-e); } .palco-coracao .lado-d { fill: url(#dobra-d); } .palco-coracao .ponto { fill: none; stroke: #f0c9b4; stroke-width: 1.3; stroke-dasharray: 4 3; opacity: .75; }
+/* as duas alianças: a primeira passa por cima da segunda no cruzamento de cima e por baixo dela no de baixo */
+#anel circle { fill: none; } .anel-fio { stroke: #5a350b; stroke-width: 8.6; } .anel-dentro { stroke: #9a6a20; stroke-width: 3; } .anel-ouro { stroke: url(#ouro); stroke-width: 6; } .anel-luz { stroke: #fffbe6; stroke-width: 1.3; stroke-linecap: round; stroke-dasharray: 17 30 9 200; stroke-dashoffset: -58; } .anel-luz-2 { stroke-width: .9; opacity: .8; stroke-dasharray: 14 200; stroke-dashoffset: -6; }
+.anel-sombra circle, .anel-toque { fill: none; stroke: rgb(40 6 8 / .5); stroke-width: 11; } .anel-toque { stroke: rgb(50 22 4 / .55); }
+.faisca { fill: #fffdf0; transform-box: fill-box; transform-origin: center; transform: scale(0); }
+.beijo .faisca { animation: faisca 3.4s 1s ease-in-out infinite; } .beijo .faisca-2 { animation-delay: 2.3s; }
+@keyframes faisca { 0%, 34%, 100% { transform: scale(0) rotate(-30deg); } 14% { transform: scale(1.15) rotate(8deg); } 20% { transform: scale(.9) rotate(12deg); } }
 .sim-legenda { position: relative; width: 100%; height: 1.5em; margin-top: clamp(26px, 7vw, 44px); font: 400 clamp(3rem, 13vw, 4.75rem)/1.2 var(--letra); color: #f3dfb8; text-align: center; word-spacing: .14em; text-shadow: 0 2px 3px rgb(30 4 4 / .6); }
 .sim-legenda span { position: absolute; left: 0; right: 0; top: 0; opacity: 0; translate: 0 .22em; transition: opacity .35s, translate .6s var(--sai); }
 .sim-legenda .agora { opacity: 1; translate: 0 0; transition-delay: .16s; }

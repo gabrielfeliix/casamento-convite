@@ -16,7 +16,8 @@ export function chuva(onde: HTMLElement, { n = 18, ondas = 1, atras = null as El
   if (quieto() || !onde.animate) return;
   const { width: L, height: A } = onde.getBoundingClientRect();
   for (let i = 0; i < n; i++) {
-    const p = petala(entre(12, 24) * Math.min(1.25, L / 380 + 0.2), i), x = entre(-0.04, 1) * L, lado = Math.random() < 0.5 ? -1 : 1, bal = entre(16, 44) * lado, volta = entre(140, 320) * lado, ate = A * entre(0.86, 1);
+    // cai sempre por dentro do bloco: no celular ele vai quase até a beira da tela, e pétala cortada ao meio parece defeito
+    const t = entre(12, 24) * Math.min(1.25, L / 380 + 0.2), p = petala(t, i), lado = Math.random() < 0.5 ? -1 : 1, bal = entre(16, 44) * lado, x = entre(Math.abs(bal) + 4, L - Math.abs(bal) - t - 4), volta = entre(140, 320) * lado, ate = A * entre(0.86, 0.98) - t;
     p.style.left = '0'; p.style.top = '0';
     // quem está em cena fica na frente: nenhuma pétala passa no rosto
     onde.insertBefore(p, atras);
@@ -38,11 +39,17 @@ export function noChao(onde: HTMLElement, lugares: readonly (readonly [x: number
     onde.prepend(p);
   });
 }
-/** Soltas pela mesa, em porcentagem do bloco e tamanho em pixels, vistas de cima. */
-export function espalhar(onde: HTMLElement, lugares: readonly (readonly [x: number, y: number, giro: number, tamanho: number])[]) {
-  lugares.forEach(([x, y, giro, t], i) => {
-    const p = petala(t, i * 5 + 2);
-    Object.assign(p.style, { left: `${x}%`, top: `${y}%`, transform: `translate(-50%, -50%) rotate(${giro}deg)` });
-    onde.prepend(p);
+export interface Punhado { canto: 'cima-e' | 'cima-d' | 'baixo-e' | 'baixo-d'; petalas: readonly (readonly [x: number, y: number, giro: number, tamanho: number, deitada?: number])[] }
+/** Punhados caídos nos cantos da mesa, em pixels a partir do canto: sempre inteiros, a mesma distância da beira em qualquer tela. */
+export function espalhar(onde: HTMLElement, punhados: readonly Punhado[]) {
+  punhados.forEach(({ canto, petalas }, j) => {
+    const [v, h] = canto.split('-'), monte = document.createElement('span');
+    monte.className = `punhado punhado-${v} punhado-${h}`;
+    petalas.forEach(([x, y, giro, t, deitada = 1], i) => {
+      const p = petala(t, i * 3 + j * 2 + 1);
+      Object.assign(p.style, { [h === 'e' ? 'left' : 'right']: `${x}px`, [v === 'cima' ? 'top' : 'bottom']: `${y}px`, transform: `rotate(${giro}deg) scale(1, ${deitada})` });
+      monte.append(p);
+    });
+    onde.prepend(monte);
   });
 }

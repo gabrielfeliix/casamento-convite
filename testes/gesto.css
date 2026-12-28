@@ -1,5 +1,0 @@
-/* Só da página de prova: imita a janela da confirmação, com a toalha em cima e o palco do gesto embaixo. */
-#prova { display: grid; grid-template-rows: 32svh minmax(0, 1fr); height: 100svh; background: var(--papel); }
-.prova-mesa { position: relative; background: var(--linho-vinho) center / 300px; overflow: hidden; }
-.prova-palco { position: relative; min-height: 0; display: grid; }
-.prova-lembranca { grid-row: 1 / -1; display: grid; place-items: center; background: var(--linho-vinho) center / 300px; }

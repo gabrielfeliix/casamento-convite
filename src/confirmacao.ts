@@ -1,40 +1,41 @@
 // O único lugar que liga o convite à confirmação do núcleo. O código dela só é baixado quando alguém vai confirmar.
 import { lerMinhas } from '../nucleo/cliente/api.ts';
-import { boneco, trazer } from './boneco.ts';
-import { assentar, emPoses } from './comum/poses.ts';
-import { chamar, saoVarios } from './convidado.ts';
-import type { Reacao } from './gesto.ts';
+import { boneco, trazer, type Cena, type Roteiro } from './boneco.ts';
+import { chamar } from './convidado.ts';
+import type { Passo } from '../nucleo/cliente/passos.ts';
 
 /** A página voltou com a confirmação aberta, ou o endereço pede. Igual a deveRetomar() do núcleo, sem baixar o núcleo inteiro para saber. */
 export const querConfirmar = () => (history.state as { folha?: unknown } | null)?.folha === 'presenca' || new URLSearchParams(location.search).has('confirmar');
 
-let reagir: (r: Reacao) => void = () => {}, soltar = () => {};
-/** Os dois na toalha. No celular só cabem na hora de assinar; na tela grande eles acompanham atrás dos marcadores. */
-function porNaMesa(cena: HTMLElement, tira: 'caneta' | 'acenar' | 'brindar') {
+/** Quem acompanha a pessoa na toalha ao lado, na tela grande: a cena e o roteiro [pose, milissegundos]. */
+const NA_MESA: Partial<Record<Cena, Roteiro>> = {
+  acenar: [[0, 420], [1, 260], [2, 260], [1, 260], [0, 2600], [3, 150]],
+  brindar: [[0, 2600], [1, 1500], [0, 1100], [2, 1900], [3, 2000]],
+  dancar: [[0, 900], [1, 620], [0, 560], [4, 700], [1, 560], [0, 620], [2, 760], [3, 560], [2, 620], [4, 820], [5, 1700], [4, 640]],
+};
+const tiraDo = (passo: Passo): Cena => (passo === 'acerto' ? 'brindar' : passo === 'pronto' ? 'dancar' : 'acenar');
+let soltar = () => {}, naMesa: Cena | null = null;
+function porNaMesa(cena: HTMLElement, tira: Cena) {
+  // de um passo para o outro a cena pode ser a mesma: ela continua de onde está
+  if (naMesa === tira && cena.childElementCount) return;
   soltar();
+  if (!matchMedia('(min-width: 900px) and (min-height: 600px)').matches) return;
   const eles = document.createElement('div'), sombra = document.createElement('span'), gente = document.createElement('div');
-  eles.className = tira === 'caneta' ? 'eles' : `eles eles-fundo eles-${tira}`; sombra.className = 'pe'; gente.className = 'gente';
+  eles.className = `eles eles-${tira}`; sombra.className = 'pe'; gente.className = 'gente';
   eles.append(sombra, gente); cena.replaceChildren(eles);
-  if (tira !== 'caneta') {
-    if (!matchMedia('(min-width: 900px) and (min-height: 600px)').matches) return void cena.replaceChildren();
-    const p = emPoses(gente, tira, tira === 'acenar' ? [[0, 420], [1, 260], [2, 260], [1, 260], [0, 2600], [3, 150]] : [[0, 2600], [1, 1500], [0, 1100], [2, 1900], [3, 2000]]);
-    soltar = () => { p.fim(); cena.replaceChildren(); soltar = () => {}; };
-    return;
-  }
-  const b = boneco(gente, 'caneta');
-  let atual: Reacao = 0;
-  reagir = (r) => { if (r === atual) return; atual = r; b.quadro(r); assentar(gente, r === 5 || r === 2 ? 2 : 1); };
-  soltar = () => { b.fim(); cena.replaceChildren(); reagir = () => {}; soltar = () => {}; };
+  const b = boneco(gente, tira);
+  void b.roteiro(NA_MESA[tira]!);
+  naMesa = tira;
+  soltar = () => { b.fim(); cena.replaceChildren(); naMesa = null; soltar = () => {}; };
 }
 
 async function abrir(para: string) {
-  const [{ abrirConfirmacao }, { gesto }, { lembranca }] = await Promise.all([import('../nucleo/cliente/confirmar.ts'), import('./gesto.ts'), import('./lembranca.ts')]);
+  const [{ abrirConfirmacao }, { lembranca }] = await Promise.all([import('../nucleo/cliente/confirmar.ts'), import('./lembranca.ts')]);
+  soltar();
   abrirConfirmacao({
     origem: 'convite', nome: para,
-    gesto: (palco, quem, fim) => gesto(palco, quem, fim, (r) => reagir(r)),
     async lembranca(palco, presenca) { guardou(); await lembranca(palco, presenca); },
-    aoPasso(passo, cena) { if (passo === 'pronto') soltar(); else porNaMesa(cena, passo === 'gesto' ? 'caneta' : passo === 'quem' ? 'acenar' : 'brindar'); },
-    textos: { gesto: 'A sua assinatura', gestoNota: 'Ela guarda o seu lugar na mesa' },
+    aoPasso(passo, cena) { porNaMesa(cena, tiraDo(passo)); },
   });
 }
 
@@ -44,13 +45,13 @@ const NBSP = '\u00a0';
 function atualizar() {
   const minha = lerMinhas()[0];
   for (const b of document.querySelectorAll<HTMLButtonElement>('[data-confirmar]')) { b.textContent = minha ? 'Ver a minha confirmação' : 'Confirmar presença'; b.dataset.codigo = minha?.codigo ?? ''; }
-  document.querySelector<HTMLElement>('.presenca-outra')!.hidden = !minha;
-  const quem = minha?.nome || para, varios = saoVarios(quem);
-  document.querySelector('#titulo-presenca')!.textContent = minha ? `${chamar(quem)}, o${NBSP}seu lugar está${NBSP}guardado` : para ? `${chamar(para)}, a${NBSP}gente conta com${NBSP}${varios ? 'vocês' : 'você'}?` : 'O seu lugar está guardado?';
-  document.querySelector('.presenca-porque')!.textContent = minha ? 'A gente espera por você no dia 09 de outubro de 2027, às 15h20.' : 'Cada lugar é contado e reservado no restaurante com o nome da pessoa. Por isso a gente pede a sua assinatura.';
-  document.querySelector('.marcador-nome')!.textContent = quem || 'Seu nome';
-  // o marcador de quem já confirmou aparece selado
-  if (minha && !selado) { selado = true; void import('./cera.ts').then(({ fazerSelo }) => fazerSelo(150)).then((s) => { s.className = 'marcador-selo'; document.querySelector('.marcador-papel')!.append(s); }).catch(() => { selado = false; }); }
+  const outra = document.querySelector<HTMLElement>('.presenca-outra'), quem = minha?.nome || para;
+  if (outra) outra.hidden = !minha;
+  document.querySelector('#titulo-presenca')!.textContent = quem ? `${chamar(quem)}, o${NBSP}seu lugar está${NBSP}guardado` : `O${NBSP}seu lugar está${NBSP}guardado`;
+  // o marcador de papel leva o nome, e o de quem já confirmou aparece selado
+  const nome = document.querySelector('.marcador-nome'), papel = document.querySelector('.marcador-papel');
+  if (nome) nome.textContent = quem || 'Seu nome';
+  if (papel && minha && !selado) { selado = true; void import('./cera.ts').then(({ fazerSelo }) => fazerSelo(150)).then((s) => { s.className = 'marcador-selo'; papel.append(s); }).catch(() => { selado = false; }); }
 }
 const guardou = () => { atualizar(); dispatchEvent(new Event('presenca-guardada')); };
 
@@ -94,5 +95,5 @@ let adiantou = false;
 function adiantar() {
   if (adiantou) return;
   adiantou = true;
-  void Promise.all([import('../nucleo/cliente/confirmar.ts'), import('./gesto.ts'), import('./lembranca.ts'), trazer('caneta')]).catch(() => { adiantou = false; });
+  void Promise.all([import('../nucleo/cliente/confirmar.ts'), import('./lembranca.ts'), trazer('acenar')]).catch(() => { adiantou = false; });
 }

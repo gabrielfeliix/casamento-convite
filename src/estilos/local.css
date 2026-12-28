@@ -9,6 +9,5 @@
 .cartao-casa { left: 3%; bottom: calc(var(--l) * .105); width: 94%; height: auto; transform-origin: 50% 100%; }
 .local-texto { width: min(100% - 40px, 560px); text-align: center; }
 .local-texto address { margin-top: 16px; font-style: normal; text-wrap: balance; }
-.local-botoes { margin-top: 26px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
-@media (max-width: 420px) { .local-botoes .botao { width: min(100%, 290px); } }
-@media (min-width: 900px) { .local { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); align-items: center; padding-inline: max(40px, calc(50% - 600px)); gap: 56px; } .local-texto { width: 100%; text-align: left; } .local-botoes { justify-content: flex-start; } .local-texto h2 { font-size: clamp(3.75rem, 5.4vw, 4.75rem); } }
+.local-texto .destinos { margin-top: 28px; }
+@media (min-width: 900px) { .local { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); align-items: center; padding-inline: max(40px, calc(50% - 600px)); gap: 56px; } .local-texto { width: 100%; text-align: left; } .local-texto .destinos { margin-inline: 0; } .local-texto h2 { font-size: clamp(3.75rem, 5.4vw, 4.75rem); } }

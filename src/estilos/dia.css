@@ -18,8 +18,6 @@
 .passeio-casa { right: max(-34px, calc(50% - 510px)); bottom: 29%; width: clamp(214px, 29vw, 400px); aspect-ratio: 1520 / 1005; background: url("/arte/livro/restaurante-m.webp") center / 100% 100% no-repeat; filter: drop-shadow(0 6px 6px rgb(var(--sombra) / .5)); }
 .andar { position: absolute; left: 0; bottom: 14.5%; will-change: transform; }
 .passeio .gente { width: min(80vw, 39svh, 430px); }
-.recadinho { margin-top: clamp(30px, 7vw, 48px); padding: 0 24px; font: italic 700 clamp(1.4375rem, 6.2vw, 1.875rem)/1.28 var(--serifa); color: var(--vinho); max-width: 17em; text-wrap: balance; }
-.agenda { margin-top: 26px; padding: 0 20px; }
-.agenda p { font-weight: 600; }
-.agenda-botoes { margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-.agenda-botoes .botao { min-width: 8.5em; padding-inline: 22px; }
+.agenda { margin-top: clamp(38px, 9vw, 60px); padding: 0 20px; width: 100%; }
+.agenda p { font: italic 700 clamp(1.4375rem, 6.2vw, 1.875rem)/1.28 var(--serifa); color: var(--vinho); }
+.folhinha-dia { font: italic 700 50px/1 var(--serifa); fill: #5c2020; }

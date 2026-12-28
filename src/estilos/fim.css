@@ -14,16 +14,11 @@
 .fim { position: relative; isolation: isolate; overflow-x: clip; padding: clamp(80px, 13vw, 120px) 20px max(60px, calc(env(safe-area-inset-bottom) + 40px)); display: grid; justify-items: center; text-align: center; background: radial-gradient(80% 36% at 50% 26%, rgb(255 246 228 / .75), rgb(255 246 228 / 0)), linear-gradient(180deg, rgb(120 72 48 / 0) 40%, rgb(96 48 34 / .34)), var(--linho) center top / 340px; }
 .danca { position: relative; z-index: 2; width: min(84vw, 42svh, 440px); }
 .danca .petala { width: 7.5%; opacity: .95; }
-.livro-fecha { position: relative; margin-top: clamp(58px, 13vw, 90px); width: min(62vw, 34svh, 300px); aspect-ratio: 1024 / 1536; perspective: 1400px; rotate: -4deg; }
+.livro-fecha { position: relative; margin-top: clamp(58px, 13vw, 90px); width: min(62vw, 34svh, 300px); aspect-ratio: 1024 / 1536; rotate: -4deg; }
 .fecha-miolo { position: absolute; inset: 1.2% 1.4% 1.6% 1%; border-radius: 2px 5px 5px 2px; background: linear-gradient(90deg, rgb(110 62 44 / .5), transparent 16%), linear-gradient(#fffaf2, #f0e2cf); box-shadow: 3px 3px 0 #e2d0b8, 6px 6px 0 #cdb798, 9px 9px 0 1px #5c2020, 16px 26px 34px 2px rgb(var(--sombra) / .6); }
-.fecha-capa { position: absolute; inset: 0; transform-origin: 0 50%; }
-.fecha-capa > i { position: absolute; inset: 0; border-radius: 4px 7px 7px 4px; }
-.fecha-frente { display: grid; place-items: center; background: linear-gradient(90deg, rgb(30 5 6 / .55) 0, rgb(30 5 6 / .1) 5%, rgb(255 210 180 / .14) 7%, transparent 13%), linear-gradient(150deg, rgb(190 96 80 / .30), rgb(50 10 12 / .30)), var(--linho-vinho) center / 300px; box-shadow: 0 1px 0 rgb(255 226 196 / .3) inset; }
-.fecha-frente::before { content: ""; position: absolute; inset: 5.5% 6% 5.5% 10%; border: 1.5px dashed #c89c50; border-radius: 4px; opacity: .8; }
-.fecha-frente .mono-ouro { width: 58%; aspect-ratio: 1; margin-left: 4%; }
-.fecha-capa:not(.virada) > .fecha-verso, .fecha-capa.virada > .fecha-frente { visibility: hidden; }
-/* sem backface-visibility de propósito: no iPhone a capa sumia inteira; quem troca o lado é o fim.ts */
-.fecha-verso { transform: rotateY(180deg); background: linear-gradient(270deg, rgb(94 44 30 / .45), transparent 14%), linear-gradient(#fbf2e6, #ecdcc7); }
-.lema { margin-top: clamp(46px, 10vw, 64px); font: 400 clamp(2.625rem, 11.4vw, 4rem)/1.1 var(--letra); color: var(--vinho); }
+.fecha-capa { position: absolute; inset: 0; }
+/* antes de a folha ser pintada, o livro está fechado */
+.fecha-capa:empty { border-radius: 4px 9px 9px 4px; background: linear-gradient(150deg, rgb(190 96 80 / .30), rgb(50 10 12 / .30)), var(--linho-vinho) center / 300px; }
+.lema { margin-top: clamp(52px, 12vw, 68px); font: 400 clamp(2.625rem, 11.4vw, 4rem)/1.1 var(--letra); color: var(--vinho); }
 .fim-data { margin-top: 10px; font: italic 700 1.625rem/1.2 var(--serifa); color: var(--vinho); letter-spacing: .02em; }
-@media (min-width: 900px) { .fim { grid-template-columns: 1fr 1fr; column-gap: 40px; padding-inline: max(40px, calc(50% - 520px)); align-items: center; } .danca { grid-row: 1 / span 3; } .livro-fecha { width: min(30svh, 260px); margin-top: 0; } }
+@media (min-width: 900px) { .fim { grid-template-columns: 1fr 1fr; column-gap: 40px; padding-inline: max(40px, calc(50% - 580px)); align-items: center; } .danca { grid-row: 1 / span 3; } .livro-fecha { width: min(30svh, 260px); margin-top: 0; } }

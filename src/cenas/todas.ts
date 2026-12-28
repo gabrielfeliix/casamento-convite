@@ -39,6 +39,6 @@ export function ligarCenas() {
   ligarLocal(achar('.cartao'));
   ligarAdesao(achar('.adesao'));
   ligarPresenca(achar('.presenca'));
-  atravessar(achar('.fita'), { passo: 0.17, de: 0.1, ate: 0.8 });
+  atravessar(achar('.fita'), { volta: 1.02, de: 0.1, ate: 0.8 });
   ligarFim(achar('.fim'));
 }

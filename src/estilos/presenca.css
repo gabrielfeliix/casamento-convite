@@ -11,8 +11,7 @@
 .marcador-linha { position: relative; width: 74%; height: 1.5px; background: repeating-linear-gradient(90deg, var(--rosa) 0 5px, transparent 5px 9px); }
 .presenca-texto { width: min(100% - 44px, 560px); text-align: center; }
 .presenca h2 { padding: 0 20px; text-align: center; }
-.presenca-texto > p + p { margin-top: 16px; text-wrap: pretty; }
-.presenca-texto .botao-grande { margin-top: 12px; min-height: 62px; padding: 16px 40px; font-size: 1.1875rem; }
+.presenca-texto .botao-grande { min-height: 62px; padding: 16px 40px; font-size: 1.1875rem; }
 .presenca-texto .presenca-outra { margin-top: 6px; }
 @media (min-width: 900px) { .presenca { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; padding-inline: max(40px, calc(50% - 590px)); gap: 30px 64px; } .presenca h2 { grid-column: 2; align-self: end; padding: 0; text-align: left; } .presenca-texto { grid-column: 2; align-self: start; width: 100%; text-align: left; } .presenca-cena { grid-column: 1; grid-row: 1 / span 2; width: 100%; } .marcador { width: min(74%, 360px); } }
 .marcador-selo { position: absolute; right: 4%; bottom: -16%; width: 74px; height: 74px; filter: drop-shadow(2px 4px 3px rgb(40 8 8 / .45)); }
