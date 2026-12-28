@@ -1,5 +1,5 @@
 // A abertura: um livro pop-up. A capa gira na lombada, a câmera desce do alto e o cenário do casamento se levanta do papel, camada por camada.
-import { caminho, casa, medidas } from '../comum/caminho.ts';
+import quadros from '../quadros.json';
 import { arranjo, cabe, FOCO, FUNDO, type Peca, type Recorte } from './arranjo.ts';
 import { bordarCapa, escreverNomes, type Escrito } from './escritos.ts';
 import { abrirGL, grade, imagem, limitar, misturar, programas, soltarGL, suave, textura, usar, type Malha, type Uniformes } from './gl.ts';
@@ -43,15 +43,8 @@ function giroDaCapa(t: number) {
   const quica = t > 1.28 ? Math.abs(Math.sin((t - 1.28) * 11)) * Math.exp(-(t - 1.28) * 7.5) * 0.035 : 0;
   return g - quica;
 }
-/** Os noivos dão adeus com pausas: as poses e quantos quadros cada uma fica, a 24 por segundo. */
-const ADEUS = (() => {
-  const m = medidas.acenar, quadros = [m.pose[0]];
-  for (const [pose, fica] of [[1, 2], [0, 2], [1, 2], [0, 0], [1, 0], [2, 30], [3, 3], [2, 0], [1, 2], [0, 0], [5, 22], [4, 3], [5, 34], [0, 0], [1, 2], [0, 2], [1, 40], [2, 8], [3, 3], [2, 44]] as const) {
-    quadros.push(...caminho(m, quadros[quadros.length - 1], pose).slice(1));
-    for (let i = 0; i < fica; i++) quadros.push(m.pose[pose]);
-  }
-  return quadros;
-})();
+/** Os noivos dão adeus com pausas: poses boas demoram mais. */
+const ADEUS = [0, 1, 0, 1, 2, 2, 3, 3, 3, 2, 1, 0, 0, 5, 5, 5, 4, 5, 4, 5, 5, 5, 5, 2, 2, 2, 2, 2, 3, 2, 2, 2, 2, 2, 2, 2];
 
 export async function montarLivro(tela: HTMLCanvasElement, op: OpcoesLivro = {}) {
   const contexto = abrirGL(tela, false);
@@ -172,10 +165,10 @@ export async function montarLivro(tela: HTMLCanvasElement, op: OpcoesLivro = {})
     // saem de uma fenda no chão, passam do ponto, caem e amassam um tiquinho
     const sobe = limitar(x / 0.24), voo = limitar((x - 0.16) / 0.42), pulo = 0.075 * 4 * voo * (1 - voo);
     const [assenta] = mola(x - 0.58, 17, 0.36), amassa = x < 0.58 ? 1 + 0.045 * Math.sin(voo * Math.PI) : 1 - 0.07 * (1 - assenta);
-    const m = medidas.acenar, [coluna, linha] = casa(m, quadroDoAdeus()), linhas = Math.ceil(m.n / m.col), sai = 1 - (1 - sobe) ** 2;
-    return { imagem: tex.noivos, recorte: [coluna / m.col, linha / linhas, 1 / m.col, sai / linhas], x: 0, y: (sai >= 1 ? -n.chao : 0) + pulo, z: n.z, l: n.l * (2 - amassa), a: n.a * sai * amassa, fi: 90 * GRAUS, k: 0 };
+    const total = quadros.acenar.n, qual = quadroDoAdeus(), sai = 1 - (1 - sobe) ** 2;
+    return { imagem: tex.noivos, recorte: [qual / total, 0, 1 / total, sai], x: 0, y: (sai >= 1 ? -n.chao : 0) + pulo, z: n.z, l: n.l * (2 - amassa), a: n.a * sai * amassa, fi: 90 * GRAUS, k: 0 };
   }
-  const quadroDoAdeus = () => (op.parada ? medidas.acenar.pose[2] : ADEUS[Math.min(ADEUS.length - 1, Math.max(0, Math.floor((tempo - adeus) * 24)))]);
+  const quadroDoAdeus = () => (op.parada ? 2 : ADEUS[Math.min(ADEUS.length - 1, Math.max(0, Math.floor((tempo - adeus) * 7.2)))]);
 
   /** O que uma folha recebe das que estão na frente dela. */
   function sombras(quem: (Folha | null | undefined)[], forca: number, macia: number): Uniformes {
@@ -421,7 +414,7 @@ export async function montarLivro(tela: HTMLCanvasElement, op: OpcoesLivro = {})
   agendar();
   const completa = Promise.all([
     daForma(lugar.largo, false), carregar('mar', `livro/mar${m}.webp`), carregar('restaurante', `livro/restaurante${m}.webp`), carregar('arco', `livro/arco${m}.webp`),
-    carregar('corredor', `livro/corredor${m}.webp`), carregar('frente', `livro/frente${m}.webp`), carregar('chao', `livro/chao${m}.webp`), carregar('noivos', 'noivos/acenar.avif').catch(() => carregar('noivos', 'noivos/acenar.webp')),
+    carregar('corredor', `livro/corredor${m}.webp`), carregar('frente', `livro/frente${m}.webp`), carregar('chao', `livro/chao${m}.webp`), carregar('noivos', 'noivos/acenar.webp'),
   ]).then(() => { escrever(); aquecer(); }).then(() => {
     if (!viva) throw new Error('contexto perdido');
     pronta = true;

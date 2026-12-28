@@ -16,7 +16,7 @@ O mesmo Neon da lista de presentes (`DATABASE_URL`). As tabelas são outras, com
 
 - `presenca_convidados`: codigo (12 letras do alfabeto sem 0, 1, I e O; é o link secreto da pessoa), segredo, tentativa (única), ip (hash), criado_em, mudou_em, apagado_em,
   resposta `vou` | `nao`, nome, whatsapp (obrigatório para quem vai, com 55), recado, pessoas jsonb `[{ nome, crianca }]` (a primeira é quem confirmou),
-  assinatura (só das primeiras presenças, de quando o convite pedia uma: ninguém mais assina e nada conta com ela; texto, traço vetorial feito com o dedo, até 24 KB, só `M`, `L`, números, vírgula e espaço), origem (`save-the-date` | `convite`, onde confirmou primeiro),
+  assinatura (texto, traço vetorial feito com o dedo, até 24 KB, só `M`, `L`, números, vírgula e espaço), origem (`save-the-date` | `convite`, onde confirmou primeiro),
   no_save_the_date timestamptz, no_convite timestamptz, acerto (`agora` | `depois` | `dia` | null), acerto_mes `AAAA-MM` | null, reconfirmou_em, pediram_em (último pedido de confirmação ou cobrança feito pelo painel), nota (do casal), teste.
 - `presenca_pagamentos`: codigo, segredo, tentativa, convidado, criado_em, mudou_em, adultos, criancas, valor_adulto, valor_crianca (centavos), valor, total (com a taxa do cartão), meio (`pix` | `pix_asaas` | `cartao` | `fora`),
   estado (`aberto` | `avisado` | `pago` | `cancelado` | `devolvido`), avisou_em, pago_em, recebido, pagou e as colunas de operadora que a lista já usa (pix_codigo, pix_id, mp_*).
@@ -25,16 +25,16 @@ O mesmo Neon da lista de presentes (`DATABASE_URL`). As tabelas são outras, com
 
 ## Dinheiro
 
-- Casamento por adesão: cada convidado paga o próprio rodízio e **todo o valor é repassado ao restaurante**. O casal não fica com nada. Quem explica isso é a seção da adesão, em cada site; na confirmação e em `/meu` a frase não se repete (pedido do dono, 28/12/2026).
+- Casamento por adesão: cada convidado paga o próprio rodízio e **todo o valor é repassado ao restaurante**. O casal não fica com nada. Isso precisa estar escrito em toda tela que fala de valor.
 - Ajustes (padrão): `valor` 11900 centavos por pessoa; `crianca` `{ ate: 0, valor: 0 }` (ate 0 = a pergunta de criança não aparece; quando ligada: "Criança até N anos" paga `valor`, que pode ser 0);
-  `formas` `{ agora: true, depois: true, dia: false }` (pagar agora pelo site; pagar depois, no mês que a pessoa escolher; pagar no dia, direto no restaurante): pelo menos uma ligada;
+  `formas` `{ agora: true, depois: true, dia: false }` (pagar agora pelo site; confirmar agora e passar o valor depois; pagar no dia, direto no restaurante): pelo menos uma ligada;
   `prazo` (AAAA-MM-DD ou vazio: até quando passar o valor); `ate` (AAAA-MM-DD ou vazio: até quando confirmar); `aberta` true; `maximo` 8 pessoas por confirmação;
   `pix` `{ ligado: true, modo: 'chave' | 'asaas', mesma: true (usa a chave da lista de presentes), tipo, chave, nome, cidade }`, `cartao` `{ ligado: false, taxa: 498, parcelas: 1 }`.
 - Quem já pagou está quitado para as pessoas que pagou, mesmo que o valor suba. Falta = (adultos − adultos pagos) × valor de hoje + o mesmo para crianças, nunca negativo.
   O painel mostra, só como informação, quanto o reajuste custaria ("Quem pagou com o valor antigo: 3 pessoas, diferença de R$ 60").
-- Quem confirmou para pagar depois paga o valor do dia em que pagar. Quem avisa que o restaurante pode reajustar é a seção da adesão.
+- Quem confirmou para pagar depois paga o valor do dia em que pagar. O texto do site diz que o valor é o de hoje e pode ser reajustado pelo restaurante.
 - "Pago" só quando o dinheiro chegou: pela operadora (Asaas ou Mercado Pago) ou pela mão do casal no painel. Pix na chave do casal fica "avisado" quando a pessoa toca em "Já fiz o Pix".
-- Sem forma de pagamento configurada (nem Pix nem cartão), "pagar agora" some e fica só "Pagar depois"; nada de tela quebrada.
+- Sem forma de pagamento configurada (nem Pix nem cartão), "pagar agora" some e fica só "passar o valor depois"; nada de tela quebrada.
 - Sem `DATABASE_URL` o site abre e mostra tudo, mas o botão de confirmar avisa que a confirmação abre em breve.
 
 ## A mesma pessoa nos dois sites
@@ -57,29 +57,24 @@ Mesmo WhatsApp e nome diferente = confirmação nova, e o painel mostra "mesmo n
 ## Cliente (`nucleo/cliente`)
 
 - `api.ts`: chamadas com o mesmo cuidado da lista (tentativa sorteada e guardada, nada em dobro, mensagem de erro clara no campo certo).
-- `confirmar.ts`: `abrirConfirmacao(opcoes)`. Tela inteira (`<dialog>`), uma pergunta por vez, com volta. Os passos (`passos.ts`): **Seu nome**, **Seu WhatsApp** (com máscara), **Quem vai** (um campo por acompanhante, somar e tirar; se criança estiver ligada, marcar), **o gesto** (só no site que tem um, com o nome que ele der), **O rodízio** e **Pronto**.
+- `confirmar.ts`: `abrirConfirmacao(opcoes)`. Tela inteira (`<dialog>`), quatro passos com volta: **quem vai** (nome, WhatsApp com máscara, quem vai junto: um campo por acompanhante, somar e tirar; se criança estiver ligada, marcar), **o gesto** (de cada site), **o acerto**, **pronto**.
   ```ts
   interface OpcoesConfirmacao {
     origem: 'save-the-date' | 'convite';
-    /** O gesto que marca a presença neste site, se ele tiver um: vira mais um passo. Resolve quando a pessoa termina. */
-    gesto?(palco: HTMLElement, quem: { nome: string; pessoas: Pessoa[] }, fim: AbortSignal): Promise<{ assinatura?: string }>;
-    /** Desenha a lembrança no último passo, no meio da página e na largura dela. */
+    /** O gesto que marca a presença neste site. Resolve quando a pessoa termina. */
+    gesto(palco: HTMLElement, quem: { nome: string; pessoas: Pessoa[] }, fim: AbortSignal): Promise<{ assinatura?: string }>;
+    /** Desenha a lembrança no último passo. */
     lembranca(palco: HTMLElement, presenca: Presenca): void | Promise<void>;
-    /** Para o site mostrar os personagens em cada passo, na toalha ao lado. Só aparece na tela grande. */
-    aoPasso?(passo: 'nome' | 'whatsapp' | 'junto' | 'gesto' | 'acerto' | 'pronto', palco: HTMLElement): void;
+    /** Para o site mostrar os personagens em cada passo. */
+    aoPasso?(passo: 'quem' | 'gesto' | 'acerto' | 'pronto', palco: HTMLElement): void;
     textos?: Partial<Textos>;
   }
   ```
-  O alto (`fluxo.ts`) é uma barra baixa: voltar, "Passo 2 de 5" com o nome da etapa, fechar, e uma fita em partes que vai enchendo. No celular o resto da tela é todo da pergunta; o teclado aberto chega como `--alto` e as classes `baixa` e `apertada`. Não há marcador de lugar com nome nem data ali.
-  Quem vai junto aparece em `roda.ts`, selos de cera com a inicial e o primeiro nome, só quando são dois ou mais.
-  A confirmação é gravada quando o gesto termina (não antes) ou, sem gesto, no botão de "Quem vai", com acerto vazio; a escolha do acerto vem em seguida e é gravada à parte: se a pessoa fechar no meio, o casal já sabe que ela vai.
+  A confirmação é gravada quando o gesto termina (não antes), com acerto vazio; a escolha do acerto vem em seguida e é gravada à parte: se a pessoa fechar no meio, o casal já sabe que ela vai.
   "Pagar agora": Pix com QR Code primeiro e copia e cola, sem nome de quem recebe, e confirmação sozinha na tela (Asaas) ou "Já fiz o Pix" (chave); cartão se estiver ligado.
-  As duas escolhas têm o mesmo peso na tela: "Pagar agora" ou "Pagar depois".
-  "Pagar depois": pergunta em que mês fica bom (do mês atual até setembro de 2027, ou até o prazo) e avisa que o casal vai chamar no WhatsApp.
+  "Confirmar agora e passar o valor depois": pergunta em que mês fica bom (do mês atual até setembro de 2027, ou até o prazo) e avisa que o casal vai chamar no WhatsApp.
   "Pagar no dia": avisa que o pagamento é direto no restaurante.
   Também existe "Não vou conseguir ir", discreto, que pede só o nome e um recado.
-- `andamento.ts`: em que pé está o rodízio, em palavras (sem tela, com teste de unidade).
-- `comum/pena.ts`: `assinar()` escreve um nome na letra de mão com um traço de pena embaixo, num canvas. É a assinatura da lembrança nos dois sites.
 - `lugar.ts` + `meu.html` (`/meu?c=CODIGO`): o lugar da pessoa. Mostra a situação, muda quem vai, paga o que falta, confirma de novo ("Continua de pé?") e avisa que não vai mais. É o link que o casal manda no WhatsApp.
 - `painel.ts` + `painel.html` + `painel.css`: o painel, com a mesma aparência e os mesmos cuidados do painel da lista (senha `PAINEL_SENHA`, a mesma; sessão; continua de onde parou).
 - Estilo: `nucleo/cliente/base.css` com as cores, texturas e peças comuns copiadas de `estilo.css` da lista (tokens, `.botao`, folha, campos, cartões de escolha, recibo, Pix). Cada site pode trocar as fontes por variáveis (`--letra-titulo`, `--letra-data`).
@@ -87,7 +82,7 @@ Mesmo WhatsApp e nome diferente = confirmação nova, e o painel mostra "mesmo n
 ## Painel
 
 - **Resumo**: quantas pessoas vão (número grande) e quantas confirmações; pelo Save the Date e pelo convite; já pagaram, vão passar depois, pagam no dia, ainda não escolheram; não vão. Dinheiro: já chegou, falta receber, valor de hoje por pessoa e quanto passar ao restaurante. "A receber por mês" para quem escolheu um mês.
-- **Convidados**: busca por nome, filtros (todos, falta pagar, pagos, pagam no dia, não vão, pelo Save the Date, pelo convite). Cada linha: nome, quantas pessoas, de onde veio (Save the Date, convite ou os dois), situação do acerto em palavras e o mês combinado, quando confirmou. Tocar abre os detalhes: pessoas, recado, assinatura (de quem tem uma antiga), histórico, pagamentos, nota do casal e ações.
+- **Convidados**: busca por nome, filtros (todos, falta pagar, pagos, pagam no dia, não vão, pelo Save the Date, pelo convite). Cada linha: nome, quantas pessoas, de onde veio (Save the Date, convite ou os dois), situação do acerto em palavras e o mês combinado, quando confirmou. Tocar abre os detalhes: pessoas, recado, assinatura desenhada, histórico, pagamentos, nota do casal e ações.
 - **Ações**: chamar no WhatsApp com mensagem pronta que muda com a situação (cobrar com o link `/meu?c=`, agradecer, pedir para confirmar de novo), marcar como pago (Pix, dinheiro, no restaurante; quantas pessoas), desfazer, mudar quem vai, tirar da lista (com "desfazer" por alguns segundos), marcar como teste.
 - **Adicionar**: o casal registra quem confirmou por telefone ou pessoalmente (origem fica em branco: "pelo casal").
 - **Convite com nome**: campo que monta o link `/?para=Nome` do convite e a mensagem para mandar no WhatsApp.
@@ -103,8 +98,7 @@ Fuso `America/Fortaleza`. Nome dos noivos: Gabriel e Dayseanne.
 ## Verificação
 
 `npm run tipos`, `npm run teste` (unidade + servidor com PGlite, Asaas e Mercado Pago de mentira, como na lista) e `npm run final` (site montado como na Vercel). Senha local do painel nos testes: `casamento-teste`.
-Portas: convite 5310 (final) e 5311 (estúdio); save the date 5320 e 5321; CDP 9343 e 9344. `node nucleo/testes/visual/confirmar.mjs <pasta>` percorre a confirmação e `/meu` numa página de prova; `node nucleo/testes/visual/site.mjs <pasta>` faz o mesmo dentro do site, com o gesto e a lembrança dele (`MOTOR=webkit` usa o motor do iPhone).
-Nunca usar o banco de verdade nem o site publicado para testar.
+Portas: convite 5310 (final) e 5311 (estúdio); save the date 5320 e 5321; CDP 9343 e 9344. Nunca usar o banco de verdade nem o site publicado para testar.
 
 ## Depois da revisão que tentou quebrar o dinheiro (28/12/2026)
 

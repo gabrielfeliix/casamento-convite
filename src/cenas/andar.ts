@@ -2,8 +2,8 @@
 import { boneco, quieto, type Cena } from '../boneco.ts';
 import { limitar, seguir } from '../comum/rolagem.ts';
 
-/** `volta`: quanto a figura anda numa volta inteira dos desenhos, em larguras dela. `de` e `ate`: em que pedaço da passagem pela tela ela cruza. */
-export function atravessar(faixa: HTMLElement, { volta = 0.93, de = 0.06, ate = 0.94 } = {}) {
+/** `passo`: quanto a figura anda por quadro, em larguras dela. `de` e `ate`: em que pedaço da passagem pela tela ela cruza. */
+export function atravessar(faixa: HTMLElement, { passo = 0.155, de = 0.06, ate = 0.94 } = {}) {
   const andar = faixa.querySelector<HTMLElement>('.andar')!, gente = andar.querySelector<HTMLElement>('.gente')!, b = boneco(gente, gente.dataset.cena as Cena);
   let antes = NaN;
   seguir(faixa, ({ topo, alto, tela }) => {
@@ -13,6 +13,6 @@ export function atravessar(faixa: HTMLElement, { volta = 0.93, de = 0.06, ate = 
     if (Math.abs(x - antes) < 0.2) return;
     antes = x;
     andar.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
-    b.quadro((x + l * 2) / (l * volta) * b.n);
+    b.quadro(Math.floor((x + l * 2) / (l * passo)));
   });
 }
